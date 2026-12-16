@@ -220,6 +220,45 @@ hub.innerHTML=`<div class="wrap">
  <p>Explore the original Shalalat model and four exterior studies reconstructed from plans and renders. Open a model to compare it with the original work.</p></div>
  <div class="experiences-grid">${ordered.map(experienceCard).join('')}</div>
  </div>`;
+const desktopExperience=matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
+const experienceHeadings=hub.querySelectorAll('.experience-meta h2');
+function fitExperienceTitle(heading){
+ heading.classList.remove('fit-experience-title');
+ heading.style.removeProperty('--fitted-title-size');
+ if(!desktopExperience.matches||!heading.clientWidth)return;
+
+ const minSize=Math.ceil(parseFloat(getComputedStyle(document.documentElement).fontSize)*1.375);
+ const maxSize=Math.floor(parseFloat(getComputedStyle(heading).fontSize));
+ heading.classList.add('fit-experience-title');
+ if(heading.scrollWidth<=heading.clientWidth)return;
+
+ let low=minSize,high=maxSize,fitted=null;
+ while(low<=high){
+  const size=Math.floor((low+high)/2);
+  heading.style.setProperty('--fitted-title-size',size+'px');
+  if(heading.scrollWidth<=heading.clientWidth){
+   fitted=size;
+   low=size+1;
+  }else high=size-1;
+ }
+ if(fitted!==null)heading.style.setProperty('--fitted-title-size',fitted+'px');
+ else{
+  heading.style.setProperty('--fitted-title-size',Math.min(minSize,maxSize)+'px');
+  heading.classList.remove('fit-experience-title');
+ }
+}
+const experienceTitleWidths=new WeakMap();
+const experienceTitleObserver=new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  if(experienceTitleWidths.get(target)===contentRect.width)continue;
+  experienceTitleWidths.set(target,contentRect.width);
+  requestAnimationFrame(()=>fitExperienceTitle(target));
+ }
+});
+for(const heading of experienceHeadings)experienceTitleObserver.observe(heading);
+const fitExperienceTitles=()=>experienceHeadings.forEach(fitExperienceTitle);
+desktopExperience.addEventListener('change',fitExperienceTitles);
+document.fonts.ready.then(fitExperienceTitles);
 for(const page of [hub,bio])page.append(one('footer',archive).cloneNode(true));
 let previousHash='',lastButton=null,scrollBefore=0;
 document.addEventListener('click',e=>{
