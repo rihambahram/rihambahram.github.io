@@ -132,6 +132,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .experience-meta .ink-button{background:var(--paper);color:var(--navy)}
 .experience-meta .ink-button:hover{background:var(--sand)}
 .experience-meta .folio-link:hover{color:var(--sand)}
+@media (min-width:1025px) and (hover:hover) and (pointer:fine){
+ .experience-meta{
+  container-type:inline-size;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:10px clamp(12px,1.4vw,24px);
+  min-width:0
+ }
+ /* Keep the existing content group for the mobile and tablet flex layout. */
+ .experience-meta>div:first-child{display:contents}
+ .experience-meta .micro,.experience-meta p{grid-column:1/-1;overflow-wrap:anywhere}
+ .experience-meta h2{
+  grid-area:2 / 1;
+  margin:0;
+  font-size:var(--fitted-title-size,clamp(30px,7cqi,54px));
+  overflow-wrap:anywhere
+ }
+ .experience:first-child .experience-meta h2{font-size:var(--fitted-title-size,clamp(32px,10cqi,var(--title)))}
+ .experience-meta h2.fit-experience-title{white-space:nowrap}
+ .experience-meta .row-actions{
+  grid-area:2 / 2;
+  justify-self:end;
+  flex-wrap:nowrap;
+  gap:clamp(8px,2cqi,18px)
+ }
+ .experience-meta .row-actions a{font-size:clamp(13px,3cqi,15px);white-space:nowrap}
+ .experience-meta .ink-button{min-height:clamp(44px,9cqi,48px);padding:9px clamp(10px,3cqi,23px)}
+ @container (max-width:360px){
+  .experience-meta .row-actions{flex-direction:column;align-items:flex-end}
+ }
+}
 @media(max-width:920px){
  .experience:first-child{display:block}
  .experience:first-child .experience-meta{margin-top:26px}
