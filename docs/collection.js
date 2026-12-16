@@ -227,7 +227,7 @@ function fitExperienceTitle(heading){
  heading.style.removeProperty('--fitted-title-size');
  if(!desktopExperience.matches||!heading.clientWidth)return;
 
- const minSize=Math.ceil(parseFloat(getComputedStyle(document.documentElement).fontSize)*1.375);
+ const minSize=Math.ceil(parseFloat(getComputedStyle(document.documentElement).fontSize)*1.5);
  const maxSize=Math.floor(parseFloat(getComputedStyle(heading).fontSize));
  heading.classList.add('fit-experience-title');
  if(heading.scrollWidth<=heading.clientWidth)return;
